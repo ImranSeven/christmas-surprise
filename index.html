@@ -1,0 +1,96 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>A little Christmas for Ashley</title>
+<style>
+*{box-sizing:border-box}body{margin:0;text-align:center;color:#653746;background:linear-gradient(#ffc4ce,#ffe8dc 75%,#fff9ed);font: bold 17px 'Trebuchet MS',sans-serif;min-height:100svh;display:grid;place-items:center}main{padding:32px 10px;position:relative;width:min(100%,520px)}h1{font:bold clamp(38px,7vw,56px)/1 Georgia;color:#ae2746;letter-spacing:-2px;margin:13px 0;text-shadow:0 3px ivory}small{letter-spacing:3px;font-size:12px}section{position:relative;width:min(100%,50svh);margin:auto}svg{display:block;width:100%}button{cursor:pointer;font:inherit;color:white;border:none;background:#bb3152;border-radius:40px;padding:15px 30px;box-shadow:0 5px #87203c;touch-action:manipulation}button:active{transform:translateY(3px)}.ball{position:absolute;width:15%;aspect-ratio:1;padding:0;background:#fff5;border:3px dashed white;box-shadow:none;translate:-50% -50%;font-size:24px}.done{background:radial-gradient(circle at 32% 26%,white 8%,transparent 10%),var(--c);border:3px solid #fff5df;box-shadow:0 4px #17463855;animation:pop .4s}i{position:fixed;top:-30px;color:white;pointer-events:none;animation:fall linear infinite}article{background:#fffcf1;padding:36px 24px;border-radius:20px;box-shadow:0 9px 0 #df8896;outline:2px dashed #efafac;outline-offset:-10px;font:23px/1.45 Georgia;margin:28px auto;animation:pop .6s}#gift{position:absolute;bottom:3%;left:31%;width:38%;padding:0;background:none;box-shadow:none;animation:bob 1s infinite alternate}#gift.open{animation:pop .45s reverse forwards}p{margin:16px 0} @keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}@keyframes bob{to{translate:0 -9px}}@keyframes pop{from{scale:.2;opacity:0}70%{scale:1.09}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+body{overflow-x:hidden;display:flex;justify-content:center}main{padding: max(14px,env(safe-area-inset-top)) 10px max(22px,env(safe-area-inset-bottom))}
+i{z-index:-0}main{z-index:1}#gift svg{pointer-events:none}#gift{z-index:3}
+#tray{display:flex;justify-content:space-evenly;margin:auto;max-width:390px;background:#fff8edcc;padding:15px 0 12px;border-radius:25px;box-shadow:0 5px #e6a4a8}
+.piece{position:relative;width:clamp(46px,14vw,58px);aspect-ratio:1;touch-action:none;cursor:grab;padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;animation:none;font-size:22px}
+.piece:before{content:"";position:absolute;width:36%;height:16%;background:#e8af4c;top:-14%;left:32%;border-radius:4px}
+.piece.drag{z-index:6;cursor:grabbing;pointer-events:auto;scale:1.06}
+.ball{display:grid;place-items:center;color:white;user-select:none}.near{background:#ffde7f99;outline:4px solid #ffe183}
+#hint{font-size:16px;margin:12px auto;min-height:20px}
+@media(max-height:680px){h1{font-size:32px;margin:7px auto}section{width:min(100%,51svh)}}
+@media(orientation:landscape) and (max-height:520px){main:has(#tray){max-width:760px;width:100%;display:grid;grid-template-columns:46% 54%;align-items:center;padding:6px}main:has(#tray) #scene{grid-area:1/1/5/2}section{width:min(100%,88svh)}#tray{width:100%}.piece{width:44px}}
+</style>
+<body><main><small>✦ &nbsp; NORTH POLE POST &nbsp; ✦</small><h1 id="heading">Merry Christmas,<br>Ashley!</h1>
+<div id="scene"><section id="tree">
+<svg viewBox="0 0 400 400" aria-hidden="true">
+<ellipse cx="200" cy="355" rx="197" ry="38" fill="#fffdf6"/>
+<g stroke-linejoin="round" stroke-width="5">
+<rect x="178" y="295" width="44" height="65" rx="9" fill="#925040"/>
+<g stroke="#155c52">
+<path fill="#21836b" d="M200 116Q140 216 52 300Q22 345 121 330Q159 369 211 337Q276 365 291 327Q377 350 349 299Z"/>
+<path fill="#36a182" d="M200 73Q163 145 82 222Q48 274 146 253Q191 295 254 251Q352 276 319 222Z"/>
+<path fill="#59ba94" d="M200 42Q176 98 111 153Q86 190 156 179Q199 209 245 179Q314 190 289 153Z"/>
+</g>
+<path fill="#ffda64" stroke="#e59042" d="M200 5L216 34L250 40L225 65L230 98L200 82L170 98L175 65L150 40L184 34Z"/>
+<g fill="#503539"><circle cx="190" cy="52" r="4"/><circle cx="210" cy="52" r="4"/><path d="M195 61Q200 68 205 61" fill="none" stroke="#503539" stroke-width="3"/></g>
+<path d="M110 166Q204 221 288 163M79 242Q190 310 320 240" fill="none" stroke="#ffeb93" stroke-width="9" stroke-dasharray="1 16" stroke-linecap="round"/>
+<g fill="#fff9ed" stroke="#754343" stroke-width="4"><ellipse cx="50" cy="284" rx="14" ry="42" transform="rotate(-12 50 284)"/><ellipse cx="83" cy="283" rx="14" ry="43"/><ellipse cx="67" cy="348" rx="37" ry="33"/><rect x="29" y="333" width="76" height="17" rx="8" fill="#ea4961"/><rect x="16" y="276" width="101" height="64" rx="32"/></g>
+<g fill="#543238"><circle cx="54" cy="307" r="5"/><circle cx="88" cy="307" r="5"/><path d="M65 315h12l-6 6Z"/></g><g fill="#ffa6ad"><ellipse cx="39" cy="318" rx="9" ry="5"/><ellipse cx="101" cy="318" rx="9" ry="5"/></g>
+</g></svg>
+<button hidden id="gift" aria-label="Unwrap present"><svg viewBox="0 0 150 145"><path d="M75 49C-22 -9 79 -15 75 49C71 -15 172 -9 75 49" fill="none" stroke="#ffe083" stroke-width="15"/><rect x="12" y="50" width="126" height="91" rx="12" fill="#d72950"/><rect y="40" width="150" height="35" rx="9" fill="#ff5770"/><path d="M75 40V141" stroke="#ffe083" stroke-width="24"/></svg></button>
+</section></div>
+<p id="hint" aria-live="polite">There's a little surprise under the tree.</p><button id="go">Decorate the tree →</button></main>
+<script>
+for(let j=0;j<65;j++){let f=document.createElement('i');f.textContent=j%5?'•':'❄';f.style.cssText='left:'+Math.random()*97+'%;animation-duration:'+(6+Math.random()*9)+'s;animation-delay:-'+Math.random()*16+'s;font-size:'+(10+Math.random()*15)+'px';document.body.prepend(f)}
+let n=0,colors=['#ff6582','#ffd25d','#98dfff','#eea0ff','#ff795b'];
+
+const slots=[], names=['pink','gold','blue','purple','orange'];
+let active=null;
+const board=document.getElementById('tree'), present=document.getElementById('gift');
+go.onclick=startRound;
+function startRound(){
+ n=0;active=null;
+ slots.forEach(slot=>slot.remove());
+ slots.length=0;
+ present.hidden=true;present.className='';
+ scene.replaceChildren(board);
+ hint.hidden=false;
+
+ go.hidden=true;heading.textContent='Light up the tree';
+ hint.textContent='Drag each ornament onto a circle';
+ const tray=document.createElement('div');tray.id='tray';hint.after(tray);
+ [[50,35],[38,52],[62,52],[38,76],[66,75]].forEach(([x,y],j)=>{
+ const target=document.createElement('div');
+ target.className='ball';target.style.left=x+'%';target.style.top=y+'%';target.textContent='+';tree.append(target);slots.push(target);
+ const piece=document.createElement('button');
+ piece.className='piece done';piece.style.setProperty('--c',colors[j]);piece.textContent='✦';
+ piece.setAttribute('aria-label','Drag '+names[j]+' ornament to a circle, or press Enter to place');
+ tray.append(piece);
+ let start,closest;
+ function place(slot){
+ slot.className='ball done';slot.style.setProperty('--c',colors[j]);slot.textContent='✦';
+ piece.disabled=true;piece.style.visibility='hidden';
+ hint.textContent=++n+' of 5 ornaments hung';
+ if(n===5){tray.remove();heading.textContent='For you, Ashley!';gift.hidden=false;hint.textContent='Tap your present to unwrap it.'}
+ }
+ piece.onpointerdown=e=>{
+ if(active!==null||e.button!==0)return;
+ active=e.pointerId;piece.setPointerCapture(active);start=piece.getBoundingClientRect();piece.classList.add('drag');
+ };
+ function move(e){
+ if(active!==e.pointerId||!start)return;
+ const dx=e.clientX-start.left-start.width/2,dy=e.clientY-start.top-start.height/2;
+ piece.style.translate=dx+'px '+dy+'px';
+ closest=null;let distance=Math.max(38,tree.clientWidth*.135);
+ for(const slot of slots){
+ slot.classList.remove('near');if(slot.classList.contains('done'))continue;
+ const r=slot.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
+ if(d<distance){distance=d;closest=slot}
+ }
+ closest?.classList.add('near')
+ }
+ piece.onpointermove=move;
+ piece.onpointerup=piece.onpointercancel=piece.onlostpointercapture=e=>{
+ if(active!==e.pointerId||!start)return;
+ if(e.type==='pointerup')move(e);
+ closest?.classList.remove('near');piece.style.translate='';piece.classList.remove('drag');active=null;start=null;
+ if(e.type==='pointerup'&&closest)place(closest);
+ };
+ piece.onclick=e=>{if(e.detail===0&&active===null&&!piece.disabled)place(slots.find(t=>!t.classList.contains('done')))}
+ })
+}
+gift.onpointerup=gift.onclick=()=>{if(gift.className==='open')return;gift.className='open';setTimeout(()=>{heading.textContent='Dear Ashley,';scene.innerHTML='<article>✦ ❄ ✦<p>Merry Christmas to a friend who makes my life merry and bright!</p>May our friendship last forever!!<p><em>— Imran</em></p></article>';hint.hidden=true;go.hidden=false;go.textContent='Play again';go.onclick=startRound},450)}
+</script></body></html>
