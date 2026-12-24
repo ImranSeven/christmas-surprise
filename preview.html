@@ -29,6 +29,7 @@ main:has(.parcel) section{width:clamp(211px,64svh,300px);margin-bottom:22svh}
 main:has(.parcel) h1{font-size:30px}
 main:has(.parcel) #go{justify-self:center}
 }
+#sound,#insideSound{font-size:14px;padding:9px 14px;min-height:40px;box-shadow:0 2px #87203c}#sound{display:block;margin:10px auto}#sound[hidden]{display:none}#insideSound{margin:8px}#letter button{padding:10px}
 </style>
 <body><main><small>✦ &nbsp; NORTH POLE POST &nbsp; ✦</small><h1 id="heading">Merry Christmas,<br>Ashley!</h1>
 <div id="scene"><section id="tree">
@@ -49,8 +50,8 @@ main:has(.parcel) #go{justify-self:center}
 </g></svg>
 <button hidden id="gift" aria-label="Unwrap present"><svg viewBox="0 0 150 145"><path d="M75 49C-22 -9 79 -15 75 49C71 -15 172 -9 75 49" fill="none" stroke="#ffe083" stroke-width="15"/><rect x="12" y="50" width="126" height="91" rx="12" fill="#d72950"/><rect y="40" width="150" height="35" rx="9" fill="#ff5770"/><path d="M75 40V141" stroke="#ffe083" stroke-width="24"/></svg></button>
 </section></div>
-<p id="hint" aria-live="polite">There's a little surprise under the tree.</p><button id="go" hidden>Decorate the tree →</button><p id="fallback">To play, download this file and open it in Safari or Chrome with JavaScript enabled.</p></main>
-<dialog id="letter"><article><small id="count"></small><p>Dear Ashley,</p><div id="quote"></div><p><em>— Imran</em></p></article><button>Back to the tree</button></dialog><script>
+<p id="hint" aria-live="polite">There's a little surprise under the tree.</p><button id="go" hidden>Decorate the tree →</button><p id="fallback">To play, download this file and open it in Safari or Chrome with JavaScript enabled.</p><button hidden id="sound">Play music</button><audio preload="auto" src="wish.m4a" id="music"></audio></main>
+<dialog id="letter"><article><small id="count"></small><p>Dear Ashley,</p><div id="quote"></div><p><em>— Imran</em></p></article><button>Back to the tree</button><button id="insideSound">Play music</button></dialog><script>
 (function(){
 const [go,scene,heading,hint,tree,letter,count,quote]=['go','scene','heading','hint','tree','letter','count','quote'].map(id=>document.getElementById(id));
 letter.querySelector('button').onclick=()=>letter.close();
@@ -64,7 +65,13 @@ const board=document.getElementById('tree'), present=document.getElementById('gi
 function play(){if(!go.hidden)startRound()}
 go.addEventListener('click',play);
 go.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){e.preventDefault();play()}});
+const music=document.getElementById('music'),sound=document.getElementById('sound'),inside=document.getElementById('insideSound');
+function label(){sound.textContent=inside.textContent=music.paused?'♫ Play music':music.muted?'♫ Unmute':'♫ Mute'}
+function beginMusic(){sound.hidden=false;music.play().catch(label);label()}
+sound.onclick=inside.onclick=()=>{if(music.paused){music.muted=false;beginMusic()}else music.muted=!music.muted;label()};
+music.onended=music.onpause=music.onplaying=label;
 function startRound(){
+ music.pause();music.currentTime=0;sound.hidden=true;
  n=0;active=null;
  slots.forEach(slot=>slot.remove());
  slots.length=0;
@@ -87,7 +94,7 @@ function startRound(){
  slot.className='ball done';slot.style.setProperty('--c',colors[j]);slot.textContent='✦';
  piece.disabled=true;piece.style.visibility='hidden';
  hint.textContent=++n+' of 5 ornaments hung';
- if(n===5){tray.remove();heading.textContent='For you, Ashley!';orbit()}
+ if(n===5){tray.remove();heading.textContent='For you, Ashley!';beginMusic();orbit()}
  }
  piece.onpointerdown=e=>{
  if(active!==null||e.button!==0)return;
