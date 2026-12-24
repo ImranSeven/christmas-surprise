@@ -11,7 +11,29 @@ i{z-index:-0}main{z-index:1}#gift svg{pointer-events:none}#gift{z-index:3}
 .ball{display:grid;place-items:center;color:white;user-select:none}.near{background:#ffde7f99;outline:4px solid #ffe183}
 #hint{font-size:16px;margin:12px auto;min-height:20px}
 @media(max-height:680px){h1{font-size:32px;margin:7px auto}section{width:min(100%,51svh)}}
-@media(orientation:landscape) and (max-height:520px){main:has(#tray){max-width:760px;width:100%;display:grid;grid-template-columns:46% 54%;align-items:center;padding:6px}main:has(#tray) #scene{grid-area:1/1/5/2}section{width:min(100%,88svh)}#tray{width:100%}.piece{width:44px}}
+@media(orientation:landscape) and (max-height:520px){main:is(:has(#tray),:has(.parcel)){max-width:760px;width:100%;display:grid;grid-template-columns:46% 54%;align-items:center;padding:6px}main:is(:has(#tray),:has(.parcel)) #scene{grid-area:1/1/5/2}section{width:min(100%,88svh)}#tray{width:100%}.piece{width:44px}}
+.parcel{position:absolute;width:21%;padding:0;background:none;box-shadow:none;translate:-50% -50%;filter:drop-shadow(0 4px 2px #61283738)}
+.parcel svg{overflow:visible}.lid{transform-origin:center;transition:transform .45s}.read .lid{transform:translate(-12px,-25px) rotate(-13deg)}
+.parcel:disabled{cursor:default}.parcel:enabled:not(.read){animation:bob 1s ease-in-out infinite alternate}
+dialog{width:min(92%,410px);border:0;padding:0 12px 22px;border-radius:24px;background:#ffe0da;color:inherit;text-align:center}dialog::backdrop{background:#47233888}article{margin:14px auto 22px;font-size:clamp(18px,5vw,23px)}
+
+@media(max-height:520px){dialog article{margin:5px auto 10px;padding:15px;font-size:17px}dialog p{margin:6px}dialog{padding-bottom:12px}}
+.ball{border-radius:50%;width:12%}.ball:not(.done){min-width:42px}
+main:has(.parcel)>small{display:none}
+main:has(.parcel) section{width:clamp(244px,min(94%,45svh),390px);margin-bottom:clamp(82px,15.5svh,135px)}
+.parcel{width:18.5%;min-width:44px;min-height:44px}
+.parcel:enabled:not(.read){animation:none}
+main:has(.parcel) #hint{font-size:15px;margin:14px auto}
+@media(orientation:landscape) and (max-height:520px){
+main:has(.parcel) section{width:clamp(211px,64svh,300px);margin-bottom:22svh}
+main:has(.parcel) h1{font-size:30px}
+main:has(.parcel) #go{justify-self:center}
+}
+#sound{font-size:14px;padding:9px 14px;min-height:40px;box-shadow:0 2px #87203c}#sound{display:block;margin:10px auto}#sound[hidden]{display:none}#letter button{padding:10px}
+.parcel{filter:none;appearance:none;-webkit-appearance:none}
+.giftRow{position:absolute;top:119%;left:-2%;width:104%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));transform:translateY(-50%);justify-items:center}
+.giftRow .parcel{position:static;width:71%;aspect-ratio:1;translate:none;scale:none;transform:none;display:grid;place-items:center}
+.parcel svg{display:block;width:100%;height:auto;pointer-events:none}
 </style>
 <body><main><small>✦ &nbsp; NORTH POLE POST &nbsp; ✦</small><h1 id="heading">Merry Christmas,<br>Ashley!</h1>
 <div id="scene"><section id="tree">
@@ -32,21 +54,33 @@ i{z-index:-0}main{z-index:1}#gift svg{pointer-events:none}#gift{z-index:3}
 </g></svg>
 <button hidden id="gift" aria-label="Unwrap present"><svg viewBox="0 0 150 145"><path d="M75 49C-22 -9 79 -15 75 49C71 -15 172 -9 75 49" fill="none" stroke="#ffe083" stroke-width="15"/><rect x="12" y="50" width="126" height="91" rx="12" fill="#d72950"/><rect y="40" width="150" height="35" rx="9" fill="#ff5770"/><path d="M75 40V141" stroke="#ffe083" stroke-width="24"/></svg></button>
 </section></div>
-<p id="hint" aria-live="polite">There's a little surprise under the tree.</p><button id="go">Decorate the tree →</button></main>
-<script>
-for(let j=0;j<65;j++){let f=document.createElement('i');f.textContent=j%5?'•':'❄';f.style.cssText='left:'+Math.random()*97+'%;animation-duration:'+(6+Math.random()*9)+'s;animation-delay:-'+Math.random()*16+'s;font-size:'+(10+Math.random()*15)+'px';document.body.prepend(f)}
+<p id="hint" aria-live="polite">There's a little surprise under the tree.</p><button id="go" hidden>Decorate the tree →</button><p id="fallback">To play, download this file and open it in Safari or Chrome with JavaScript enabled.</p><button hidden id="sound">Play music</button><audio preload="auto" src="wish.m4a?v=50" id="music"></audio></main>
+<dialog id="letter"><article><small id="count"></small><p>Dear Ashley,</p><div id="quote"></div><p><em>— Imran</em></p></article><button>Back to the tree</button></dialog><script>
+(function(){
+const [go,scene,heading,hint,tree,letter,count,quote]=['go','scene','heading','hint','tree','letter','count','quote'].map(id=>document.getElementById(id));
+letter.querySelector('button').onclick=()=>letter.close();
+
+for(let j=0;j<32;j++){let f=document.createElement('i');f.textContent=j%5?'•':'❄';f.style.cssText='left:'+Math.random()*97+'%;animation-duration:'+(6+Math.random()*9)+'s;animation-delay:-'+Math.random()*16+'s;font-size:'+(10+Math.random()*15)+'px';document.body.prepend(f)}
 let n=0,colors=['#ff6582','#ffd25d','#98dfff','#eea0ff','#ff795b'];
 
 const slots=[], names=['pink','gold','blue','purple','orange'];
 let active=null;
 const board=document.getElementById('tree'), present=document.getElementById('gift');
-go.onclick=startRound;
+function play(){if(!go.hidden)startRound()}
+go.addEventListener('click',play);
+go.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){e.preventDefault();play()}});
+const music=document.getElementById('music'),sound=document.getElementById('sound');
+function label(){sound.textContent=music.paused?'♫ Play music':music.muted?'♫ Unmute':'♫ Mute'}
+function beginMusic(){sound.hidden=false;music.play().catch(label);label()}
+sound.onclick=()=>{if(music.paused){music.muted=false;beginMusic()}else music.muted=!music.muted;label()};
+music.onended=music.onpause=music.onplaying=label;
 function startRound(){
+ music.pause();music.currentTime=0;sound.hidden=true;
  n=0;active=null;
  slots.forEach(slot=>slot.remove());
  slots.length=0;
- present.hidden=true;present.className='';
- scene.replaceChildren(board);
+ board.querySelectorAll('.parcel,.giftRow').forEach(b=>b.remove());present.hidden=true;present.className='';
+ if(board.parentNode!==scene)scene.appendChild(board);
  hint.hidden=false;
 
  go.hidden=true;heading.textContent='Light up the tree';
@@ -64,7 +98,7 @@ function startRound(){
  slot.className='ball done';slot.style.setProperty('--c',colors[j]);slot.textContent='✦';
  piece.disabled=true;piece.style.visibility='hidden';
  hint.textContent=++n+' of 5 ornaments hung';
- if(n===5){tray.remove();heading.textContent='For you, Ashley!';gift.hidden=false;hint.textContent='Tap your present to unwrap it.'}
+ if(n===5){tray.remove();heading.textContent='For you, Ashley!';orbit();beginMusic()}
  }
  piece.onpointerdown=e=>{
  if(active!==null||e.button!==0)return;
@@ -92,5 +126,58 @@ function startRound(){
  piece.onclick=e=>{if(e.detail===0&&active===null&&!piece.disabled)place(slots.find(t=>!t.classList.contains('done')))}
  })
 }
-gift.onpointerup=gift.onclick=()=>{if(gift.className==='open')return;gift.className='open';setTimeout(()=>{heading.textContent='Dear Ashley,';scene.innerHTML='<article>✦ ❄ ✦<p>Merry Christmas to a friend who makes my life merry and bright!</p>May our friendship last forever!!<p><em>— Imran</em></p></article>';hint.hidden=true;go.hidden=false;go.textContent='Play again';go.onclick=startRound},450)}
+const wishes=["You are a blessing to my life. Happy Holidays!","Merry Christmas to a friend who makes my life merry and bright!","May God fill your life with love, joy, and peace this Christmas and throughout the New Year.","Merry Christmas! All I got you is this card."];
+function orbit(){
+ hint.textContent='Four Christmas wishes are on their way…';
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const positions=[[11,119],[37,119],[63,119],[89,119]];
+ let busy=false,seen=new Set();
+ const boxes=positions.map(([x,y],i)=>{
+ const b=document.createElement('button');b.className='parcel';b.disabled=true;
+ b.setAttribute('aria-label','Open gift '+(i+1));
+ const [base,top,ribbon]=[['#cd2450','#fa5576','#ffdf83'],['#396fa1','#69b5dc','#fff4ce'],['#9653a5','#c489da','#ffd4eb'],['#db7834','#ffac46','#a72349']][i];
+ b.innerHTML='<svg viewBox="0 0 150 145"><rect x="12" y="50" width="126" height="91" rx="12" fill="'+base+'"/><path d="M75 50V141" stroke="'+ribbon+'" stroke-width="24"/><g class="lid"><path d="M75 49C-22 -9 79 -15 75 49C71 -15 172 -9 75 49" fill="none" stroke="'+ribbon+'" stroke-width="15"/><rect y="40" width="150" height="35" rx="9" fill="'+top+'"/><path d="M75 40V75" stroke="'+ribbon+'" stroke-width="24"/></g><text x="75" y="119" text-anchor="middle" font-size="35" fill="'+(i===3?'white':'#66374a')+'">'+(i+1)+'</text></svg>';
+ board.append(b);
+ b.onclick=()=>{
+ if(busy)return;busy=true;
+ const fresh=!seen.has(i);seen.add(i);b.classList.add('read');
+ setTimeout(()=>{
+ count.textContent='WISH '+(i+1)+' OF 4';quote.textContent=wishes[i];letter.showModal();
+ hint.textContent=seen.size===4?'Tap any gift to read it again.':seen.size+' of 4 opened';
+ if(seen.size===4)go.hidden=false;
+ busy=false;
+ },fresh&&!quiet?480:0)
+ };
+ return b
+ });
+ go.textContent='Play again';
+ function spin(){
+ let last,elapsed=0;
+ boxes.forEach(b=>b.disabled=true);
+ hint.textContent='Four Christmas wishes are on their way…';
+ function frame(now){
+ elapsed+=last===undefined?0:Math.min(80,Math.max(0,now-last));last=now;
+ const t=Math.min(1,elapsed/3800);
+ const u=Math.max(0,(t-.77)/.23),mix=u*u*(3-2*u);
+ boxes.forEach((b,i)=>{
+ const a=Math.PI*(1+i*.5+2*Math.min(1,t/.77));
+ const [x,y]=positions[i];
+ b.style.left=((50+39*Math.cos(a))*(1-mix)+x*mix)+'%';
+ b.style.top=((50+36*Math.sin(a))*(1-mix)+y*mix)+'%';
+ b.style.scale=Math.min(1,t*7)*(1-.2*(1-mix)*(1-Math.sin(a)));
+ b.style.zIndex=5+Math.round(3*Math.sin(a));
+ });
+ if(t<1)requestAnimationFrame(frame);
+ else{const row=document.createElement('div');row.className='giftRow';
+ boxes.forEach(b=>{b.removeAttribute('style');b.disabled=false;row.appendChild(b)});
+ board.appendChild(row);hint.textContent='Tap a gift to open it!'}
+ }
+ requestAnimationFrame(frame)
+ }
+ spin()
+}
+document.getElementById('fallback').hidden=true;
+go.hidden=false;
+})();
 </script></body></html>
+
