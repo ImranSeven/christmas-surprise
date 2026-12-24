@@ -50,7 +50,7 @@ main:has(.parcel) #go{justify-self:center}
 </g></svg>
 <button hidden id="gift" aria-label="Unwrap present"><svg viewBox="0 0 150 145"><path d="M75 49C-22 -9 79 -15 75 49C71 -15 172 -9 75 49" fill="none" stroke="#ffe083" stroke-width="15"/><rect x="12" y="50" width="126" height="91" rx="12" fill="#d72950"/><rect y="40" width="150" height="35" rx="9" fill="#ff5770"/><path d="M75 40V141" stroke="#ffe083" stroke-width="24"/></svg></button>
 </section></div>
-<p id="hint" aria-live="polite">There's a little surprise under the tree.</p><button id="go" hidden>Decorate the tree →</button><p id="fallback">To play, download this file and open it in Safari or Chrome with JavaScript enabled.</p><button hidden id="sound">Play music</button><audio preload="auto" src="wish.m4a" id="music"></audio></main>
+<p id="hint" aria-live="polite">There's a little surprise under the tree.</p><button id="go" hidden>Decorate the tree →</button><p id="fallback">To play, download this file and open it in Safari or Chrome with JavaScript enabled.</p><button hidden id="sound">Play music</button><audio preload="auto" src="wish.m4a?v=50" id="music"></audio></main>
 <dialog id="letter"><article><small id="count"></small><p>Dear Ashley,</p><div id="quote"></div><p><em>— Imran</em></p></article><button>Back to the tree</button></dialog><script>
 (function(){
 const [go,scene,heading,hint,tree,letter,count,quote]=['go','scene','heading','hint','tree','letter','count','quote'].map(id=>document.getElementById(id));
