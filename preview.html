@@ -18,6 +18,17 @@ i{z-index:-0}main{z-index:1}#gift svg{pointer-events:none}#gift{z-index:3}
 dialog{width:min(92%,410px);border:0;padding:0 12px 22px;border-radius:24px;background:#ffe0da;color:inherit;text-align:center}dialog::backdrop{background:#47233888}article{margin:14px auto 22px;font-size:clamp(18px,5vw,23px)}
 
 @media(max-height:520px){dialog article{margin:5px auto 10px;padding:15px;font-size:17px}dialog p{margin:6px}dialog{padding-bottom:12px}}
+.ball{border-radius:50%;width:12%}.ball:not(.done){min-width:42px}
+main:has(.parcel)>small{display:none}
+main:has(.parcel) section{width:clamp(244px,min(94%,45svh),390px);margin-bottom:clamp(82px,15.5svh,135px)}
+.parcel{width:18.5%;min-width:44px;min-height:44px}
+.parcel:enabled:not(.read){animation:none}
+main:has(.parcel) #hint{font-size:15px;margin:14px auto}
+@media(orientation:landscape) and (max-height:520px){
+main:has(.parcel) section{width:clamp(211px,64svh,300px);margin-bottom:22svh}
+main:has(.parcel) h1{font-size:30px}
+main:has(.parcel) #go{justify-self:center}
+}
 </style>
 <body><main><small>✦ &nbsp; NORTH POLE POST &nbsp; ✦</small><h1 id="heading">Merry Christmas,<br>Ashley!</h1>
 <div id="scene"><section id="tree">
@@ -44,7 +55,7 @@ dialog{width:min(92%,410px);border:0;padding:0 12px 22px;border-radius:24px;back
 const [go,scene,heading,hint,tree,letter,count,quote]=['go','scene','heading','hint','tree','letter','count','quote'].map(id=>document.getElementById(id));
 letter.querySelector('button').onclick=()=>letter.close();
 
-for(let j=0;j<65;j++){let f=document.createElement('i');f.textContent=j%5?'•':'❄';f.style.cssText='left:'+Math.random()*97+'%;animation-duration:'+(6+Math.random()*9)+'s;animation-delay:-'+Math.random()*16+'s;font-size:'+(10+Math.random()*15)+'px';document.body.prepend(f)}
+for(let j=0;j<32;j++){let f=document.createElement('i');f.textContent=j%5?'•':'❄';f.style.cssText='left:'+Math.random()*97+'%;animation-duration:'+(6+Math.random()*9)+'s;animation-delay:-'+Math.random()*16+'s;font-size:'+(10+Math.random()*15)+'px';document.body.prepend(f)}
 let n=0,colors=['#ff6582','#ffd25d','#98dfff','#eea0ff','#ff795b'];
 
 const slots=[], names=['pink','gold','blue','purple','orange'];
@@ -108,7 +119,7 @@ const wishes=["You are a blessing to my life. Happy Holidays!","Merry Christmas 
 function orbit(){
  hint.textContent='Four Christmas wishes are on their way…';
  const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const positions=[[12,54],[37,91],[63,91],[88,54]];
+ const positions=[[11,119],[37,119],[63,119],[89,119]];
  let busy=false,seen=new Set();
  const boxes=positions.map(([x,y],i)=>{
  const b=document.createElement('button');b.className='parcel';b.disabled=true;
@@ -121,7 +132,7 @@ function orbit(){
  const fresh=!seen.has(i);seen.add(i);b.classList.add('read');
  setTimeout(()=>{
  count.textContent='WISH '+(i+1)+' OF 4';quote.textContent=wishes[i];letter.showModal();
- hint.textContent=seen.size===4?'All four opened! Tap a gift to read it again.':seen.size+' of 4 opened · Pick another gift';
+ hint.textContent=seen.size===4?'Tap any gift to read it again.':seen.size+' of 4 opened';
  if(seen.size===4)go.hidden=false;
  busy=false;
  },fresh&&!quiet?480:0)
