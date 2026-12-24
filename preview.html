@@ -94,7 +94,7 @@ function startRound(){
  slot.className='ball done';slot.style.setProperty('--c',colors[j]);slot.textContent='✦';
  piece.disabled=true;piece.style.visibility='hidden';
  hint.textContent=++n+' of 5 ornaments hung';
- if(n===5){tray.remove();heading.textContent='For you, Ashley!';beginMusic();orbit()}
+ if(n===5){tray.remove();heading.textContent='For you, Ashley!';orbit();beginMusic()}
  }
  piece.onpointerdown=e=>{
  if(active!==null||e.button!==0)return;
@@ -147,9 +147,13 @@ function orbit(){
  return b
  });
  go.textContent='Play again';
- const start=performance.now();
+ function spin(){
+ let last,elapsed=0;
+ boxes.forEach(b=>b.disabled=true);
+ hint.textContent='Four Christmas wishes are on their way…';
  function frame(now){
- const t=quiet?1:Math.min(1,(now-start)/3000);
+ elapsed+=last===undefined?0:Math.min(80,Math.max(0,now-last));last=now;
+ const t=Math.min(1,elapsed/3800);
  const u=Math.max(0,(t-.77)/.23),mix=u*u*(3-2*u);
  boxes.forEach((b,i)=>{
  const a=Math.PI*(1+i*.5+2*Math.min(1,t/.77));
@@ -162,7 +166,9 @@ function orbit(){
  if(t<1)requestAnimationFrame(frame);
  else{boxes.forEach(b=>b.disabled=false);hint.textContent='Tap a gift to open it!'}
  }
- frame(start)
+ requestAnimationFrame(frame)
+ }
+ if(quiet){boxes.forEach((b,i)=>{b.style.left=positions[i][0]+"%";b.style.top="119%";b.disabled=false});hint.textContent="Tap a gift to open it!";const btn=document.createElement("button");btn.textContent="Spin the gifts";btn.style.cssText="display:block;margin:8px auto;padding:9px 16px;font-size:14px";btn.onclick=()=>{btn.remove();spin()};hint.append(btn)}else spin()
 }
 document.getElementById('fallback').hidden=true;
 go.hidden=false;
