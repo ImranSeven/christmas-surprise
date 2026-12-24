@@ -168,7 +168,7 @@ function orbit(){
  }
  requestAnimationFrame(frame)
  }
- if(quiet){boxes.forEach((b,i)=>{b.style.left=positions[i][0]+"%";b.style.top="119%";b.disabled=false});hint.textContent="Tap a gift to open it!";const btn=document.createElement("button");btn.textContent="Spin the gifts";btn.style.cssText="display:block;margin:8px auto;padding:9px 16px;font-size:14px";btn.onclick=()=>{btn.remove();spin()};hint.append(btn)}else spin()
+ spin()
 }
 document.getElementById('fallback').hidden=true;
 go.hidden=false;
